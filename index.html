@@ -37,22 +37,22 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.stage{position:relative;height:auto;order:-1;padding:16px 12px}.side{max-height:none;border:0;padding:18px 16px 80px}}
 </style>
 <style>
-.land{position:relative;background:#2d1f1a center/auto 420px;color:#efe3cf;text-transform:lowercase;font-family:"Inter",system-ui,sans-serif;padding:clamp(56px,9vw,110px) 20px clamp(48px,7vw,84px);text-align:center;overflow:hidden}
-.land::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 120px #0006;pointer-events:none}
+.land{position:relative;background:#fff;color:#141414;text-transform:lowercase;font-family:"Inter",system-ui,sans-serif;padding:clamp(56px,9vw,110px) 20px clamp(48px,7vw,84px);text-align:center;overflow:hidden}
 .land>*{position:relative;z-index:1}
 .land .pile{position:relative;width:132px;height:110px;margin:0 auto 30px}
-.land .pile i{position:absolute;left:50%;top:50%;width:84px;height:100px;margin:-50px 0 0 -42px;box-shadow:0 6px 14px #0005}
+.land .pile i{position:absolute;left:50%;top:50%;width:84px;height:100px;margin:-50px 0 0 -42px;box-shadow:0 6px 14px #0002}
 .land .pile i:nth-child(1){background:#1f4fff;transform:rotate(-9deg) translate(-14px,2px)}
 .land .pile i:nth-child(2){background:#ff6a00;transform:rotate(7deg) translate(12px,-3px)}
 .land .pile i:nth-child(3){background:#ffd21a;transform:rotate(-2deg);animation:snap 2.18s steps(1) infinite}
 @keyframes snap{0%{background:#ffd21a}25%{background:#ff1fa0}50%{background:#00a69c}75%{background:#8c3dff}}
-.land .kick{font-size:13px;letter-spacing:.02em;opacity:.8;margin:0 auto 14px}
+.land .kick{font-size:13px;letter-spacing:.02em;color:#555;margin:0 auto 14px}
 .land h1{font-size:clamp(42px,8vw,104px);line-height:1;font-weight:500;letter-spacing:-.04em;margin:0 auto 20px;max-width:16ch;text-wrap:balance}
-.land h1 span{font-weight:300;opacity:.75}
-.land p{margin:0 auto 28px;max-width:40ch;font-size:16px;line-height:1.5;opacity:.85}
-.land .go{display:inline-block;background:#efe3cf;color:#2d1f1a;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:500;text-decoration:none}
-.land .go:hover{background:#fff}
-.land .by{position:absolute;right:clamp(16px,3vw,32px);bottom:16px;font-size:13px;opacity:.85}
+.land h1 span{font-weight:300;opacity:.5}
+.land p{margin:0 auto 28px;max-width:40ch;font-size:16px;line-height:1.5;color:#555}
+.land .go{display:inline-block;background:#141414;color:#fff;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:500;text-decoration:none}
+.land .go:hover{background:#333}
+.land .by{position:absolute;right:clamp(16px,3vw,32px);bottom:16px;font-size:13px;color:#555}
+.land .by a{color:#141414}
 .land .by a{color:inherit;text-underline-offset:3px}
 @media(max-width:600px){.land .by{position:static;margin-top:26px}}
 </style>
@@ -2151,7 +2151,7 @@ function seamless(img){
  ox.putImageData(id,0,0);x.drawImage(o,0,0);return c}
 let fabricsReady=0;
 
-for(const[k,F]of Object.entries(FABRICS)){if(!FABRIC_SRC[k])continue;const im=new Image();im.onload=()=>{F.tile=seamless(im);fabricsReady++;dirty=true;if(k==='espresso'){const L=document.getElementById('land');if(L)L.style.backgroundImage=`url("${F.tile.toDataURL('image/jpeg',.9)}")`}};im.src=FABRIC_SRC[k]}
+for(const[k,F]of Object.entries(FABRICS)){if(!FABRIC_SRC[k])continue;const im=new Image();im.onload=()=>{F.tile=seamless(im);fabricsReady++;dirty=true;};im.src=FABRIC_SRC[k]}
 const DEF={v:2,format:'4:3',
  text:{tl:'photos',tr:'from',bt:'2026',show:{tl:true,tr:true,bt:true},font:'Barlow Semi Condensed',size:70,weight:400,color:'#efe3cf',spacing:0,case:'none',pos:{tlX:0,tlY:0,trX:0,trY:0,btX:0,btY:0}},
  bg:{preset:'espresso',color:'#2d1f1a',scale:1,bright:0,grain:.3,useImage:false},
